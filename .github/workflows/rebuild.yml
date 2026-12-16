@@ -1,0 +1,34 @@
+# Rebuilds index.html from the question bank (achma-learning/qe, public) with
+# its tools/build-standalone.js, and commits it when the data changed.
+# GitHub Pages (Settings → Pages → Deploy from a branch → main / root) then
+# serves the new page.
+name: Rebuild page
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: achma-learning/qe
+          path: qe
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build
+        run: |
+          node qe/tools/build-standalone.js s9 index.html --date "$(git -C qe log -1 --format=%cs)"
+          rm -rf qe
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- index.html; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898733+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild page from qe@$(date -u +%F)" -- index.html
+          git push
