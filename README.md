@@ -1,12 +1,11 @@
 # s9-qe-condensed
 
-S9 (FMPM) exam practice in one offline page, `index.html`:
+S9 (FMPM) exam practice in one offline page, `index.html`. Each module has four tools:
 
-- **📚 Condensé**: the past exam questions, with questions repeated across sessions merged into one item. The most-asked come first, and every item keeps its official keys.
-- **▶ HY · questions officielles**: the same real questions, ordered by high-yield lesson rank. The correction shows the high-yield fiche for the point tested.
-- **🧠 Quiz fiche**: true/false cards built from the high-yield fiches. These are not official statements.
-- **📖 Fiche HY**: each module's high-yield fiche as a readable page.
-- **📄 Quiz + corrigé**: the whole quiz with its answer key.
+1. **📚 Condensé QE**: the past exam questions, with repeats across sessions merged into one item. The most-asked come first, and every item keeps its official keys.
+2. **✅ Condensé HY + correction**: the same questions, ordered by high-yield lesson rank. The correction shows the high-yield fiche for the point tested.
+3. **📖 High-yield**: the module's high-yield fiche (PDF data), lesson by lesson.
+4. **🧠 Quiz + correction**: true/false cards built from the fiches, then the full answer key. These are not official statements.
 
 Modules: Gynéco-Obstétrique, ORL-Ophtalmo-Maxillo, Santé mentale, Urgences-Réa-Soins palliatifs-Plastique.
 Your progress is saved in your browser only.
